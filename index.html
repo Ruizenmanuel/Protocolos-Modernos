@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Completo - Protocolos Modernos</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #f5f7fa;
+            --dark-color: #1a2530;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nombre {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .cedula {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .titulo-carrera {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .titulo-informe {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .titulo-informe h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .titulo-informe p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        .seccion {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            scroll-margin-top: 100px;
+        }
+        
+        .seccion h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .seccion h2 i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .protocolo {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            transition: transform 0.3s ease;
+        }
+        
+        .protocolo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .protocolo:last-child {
+            border-bottom: none;
+        }
+        
+        .protocolo h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .protocolo h3 i {
+            margin-right: 8px;
+        }
+        
+        .caracteristicas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .caracteristica {
+            background-color: #e8f4fc;
+            padding: 10px 15px;
+            border-radius: 4px;
+            border-left: 3px solid var(--secondary-color);
+        }
+        
+        .comparacion {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--secondary-color);
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .chart-container {
+            margin: 30px 0;
+            position: relative;
+            height: 400px;
+        }
+        
+        .conclusion {
+            background-color: #e8f4fc;
+            border-left: 4px solid var(--secondary-color);
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        
+        .futuras-tendencias {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tendencia {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            border-top: 3px solid var(--secondary-color);
+        }
+        
+        .tendencia h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            margin-top: 40px;
+        }
+        
+        .referencias {
+            font-size: 14px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .referencias h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .referencias ul {
+            list-style-type: none;
+        }
+        
+        .referencias li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .referencias li:before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Estilos para el índice interactivo */
+        .indice-container {
+            width: 280px;
+            position: sticky;
+            top: 100px;
+            align-self: flex-start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+        
+        .indice {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .indice h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .indice h3 i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .indice ul {
+            list-style-type: none;
+        }
+        
+        .indice li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .indice a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .indice a:before {
+            content: "•";
+            color: var(--secondary-color);
+            position: absolute;
+            left: 8px;
+            font-weight: bold;
+        }
+        
+        .indice a:hover {
+            background-color: #e8f4fc;
+            color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+        
+        .indice a.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .indice a.active:before {
+            color: white;
+        }
+        
+        .sub-indice {
+            margin-left: 15px;
+            margin-top: 5px;
+            border-left: 2px solid #e8f4fc;
+            padding-left: 10px;
+        }
+        
+        .sub-indice a {
+            font-size: 0.9em;
+            padding: 6px 10px;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .indice-container {
+                width: 100%;
+                position: static;
+                margin-bottom: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .titulo-informe h1 {
+                font-size: 28px;
+            }
+            
+            .seccion {
+                padding: 20px;
+            }
+            
+            .caracteristicas {
+                grid-template-columns: 1fr;
+            }
+            
+            .futuras-tendencias {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+            <div class="nombre">nombre:Enmnuel Torres</div>
+        <div class="cedula">Cédula: 27.841.823</div>
+        <div class="titulo-carrera"> Teleprocesos</div>
+    </div>
+    
+    <div class="titulo-informe">
+        <h1>Protocolos Modernos de Comunicación</h1>
+        <p>Medios de Comparación de Tecnologías Actuales</p>
+    </div>
+    
+    <div class="container">
+        <div class="indice-container">
+            <div class="indice">
+                <h3><i class="fas fa-list"></i> Índice del Informe</h3>
+                <ul>
+                    <li><a href="#introduccion">Introducción</a></li>
+                    <li><a href="#protocolos-modernos">Protocolos Modernos</a>
+                        <div class="sub-indice">
+                            <a href="#http3">HTTP/3</a>
+                            <a href="#mqtt">MQTT</a>
+                            <a href="#webrtc">WebRTC</a>
+                            <a href="#grpc">gRPC</a>
+                            <a href="#quic">QUIC</a>
+                        </div>
+                    </li>
+                    <li><a href="#comparacion-tecnologias">Comparación de Tecnologías</a></li>
+                    <li><a href="#analisis-rendimiento">Análisis de Rendimiento</a></li>
+                    <li><a href="#futuras-tendencias">Futuras Tendencias</a></li>
+                    <li><a href="#conclusiones">Conclusiones</a></li>
+                    <li><a href="#referencias">Referencias</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="seccion" id="introduccion">
+                <h2><i class="fas fa-info-circle"></i> Introducción</h2>
+                <p>En la era digital actual, los protocolos de comunicación han evolucionado significativamente para satisfacer las crecientes demandas de velocidad, seguridad y eficiencia. Este informe analiza los protocolos modernos más relevantes y presenta una comparación exhaustiva de las tecnologías actuales en el ámbito de las telecomunicaciones y teleprocesos.</p>
+                <p>La transformación digital ha impulsado el desarrollo de nuevos protocolos que optimizan el uso de recursos, mejoran la seguridad y permiten comunicaciones más eficientes en diversos contextos, desde IoT hasta comunicaciones en tiempo real y transferencia de grandes volúmenes de datos.</p>
+            </div>
+            
+            <div class="seccion" id="protocolos-modernos">
+                <h2><i class="fas fa-network-wired"></i> Protocolos Modernos</h2>
+                
+                <div class="protocolo" id="http3">
+                    <h3><i class="fas fa-globe"></i> HTTP/3</h3>
+                    <p>La tercera versión del protocolo de transferencia de hipertexto representa un cambio fundamental al utilizar QUIC como protocolo de transporte en lugar de TCP. Esta modificación reduce significativamente la latencia y mejora el rendimiento en conexiones con pérdida de paquetes, especialmente en redes móviles.</p>
+                    <p><strong>Características principales:</strong></p>
+                    <div class="caracteristicas">
+                        <div class="caracteristica">Multiplexación sin bloqueo de flujos</div>
+                        <div class="caracteristica">Cifrado por defecto (TLS 1.3)</div>
+                        <div class="caracteristica">Recuperación rápida de conexión (0-RTT)</div>
+                        <div class="caracteristica">Mejor manejo de la movilidad entre redes</div>
+                    </div>
+                    <p><strong>Aplicaciones:</strong> Navegación web, APIs REST, transferencia de contenido multimedia.</p>
+                </div>
+                
+                <div class="protocolo" id="mqtt">
+                    <h3><i class="fas fa-satellite-dish"></i> MQTT</h3>
+                    <p>Protocolo de mensajería ligero diseñado específicamente para dispositivos IoT con ancho de banda limitado y recursos computacionales reducidos. Utiliza un modelo de publicación/suscripción que es altamente eficiente para comunicaciones máquina a máquina (M2M).</p>
+                    <p><strong>Características principales:</strong></p>
+                    <div class="caracteristicas">
+                        <div class="caracteristica">Bajo consumo de recursos y energía</div>
+                        <div class="caracteristica">Calidad de servicio configurable (QoS 0,1,2)</div>
+                        <div class="caracteristica">Comunicación bidireccional asíncrona</div>
+                        <div class="caracteristica">Mecanismo de "Last Will" para desconexiones</div>
+                    </div>
+                    <p><strong>Aplicaciones:</strong> Domótica, telemetría, monitoreo industrial, wearables.</p>
+                </div>
+                
+                <div class="protocolo" id="webrtc">
+                    <h3><i class="fas fa-bolt"></i> WebRTC</h3>
+                    <p>Protocolo que permite comunicación en tiempo real entre navegadores y aplicaciones móviles sin necesidad de plugins adicionales. Facilita videoconferencias, transferencia de archivos y comunicación peer-to-peer con latencia mínima.</p>
+                    <p><strong>Características principales:</strong></p>
+                    <div class="caracteristicas">
+                        <div class="caracteristica">Comunicación peer-to-peer directa</div>
+                        <div class="caracteristica">Baja latencia (ideal para tiempo real)</div>
+                        <div class="caracteristica">Cifrado obligatorio (DTLS y SRTP)</div>
+                        <div class="caracteristica">NAT traversal mediante STUN/TURN</div>
+                    </div>
+                    <p><strong>Aplicaciones:</strong> Videoconferencias, juegos en línea, colaboración remota, streaming.</p>
+                </div>
+                
+                <div class="protocolo" id="grpc">
+                    <h3><i class="fas fa-rocket"></i> gRPC</h3>
+                    <p>Framework de llamada a procedimiento remoto (RPC) de alto rendimiento desarrollado por Google. Utiliza HTTP/2 como transporte y Protocol Buffers como formato de serialización, ofreciendo una comunicación eficiente entre servicios.</p>
+                    <p><strong>Características principales:</strong></p>
+                    <div class="caracteristicas">
+                        <div class="caracteristica">Comunicación bidireccional por streaming</div>
+                        <div class="caracteristica">Multiplexación sobre una sola conexión TCP</div>
+                        <div class="caracteristica">Compresión de cabeceras HPACK</div>
+                        <div class="caracteristica">Generación automática de clientes</div>
+                    </div>
+                    <p><strong>Aplicaciones:</strong> Microservicios, APIs de alto rendimiento, sistemas distribuidos.</p>
+                </div>
+                
+                <div class="protocolo" id="quic">
+                    <h3><i class="fas fa-shield-alt"></i> QUIC</h3>
+                    <p>Protocolo de transporte desarrollado por Google que combina las funciones de TCP y TLS en una sola capa, reduciendo la latencia de conexión y mejorando la seguridad. Es la base del protocolo HTTP/3.</p>
+                    <p><strong>Características principales:</strong></p>
+                    <div class="caracteristicas">
+                        <div class="caracteristica">Establecimiento de conexión en 0-RTT</div>
+                        <div class="caracteristica">Cifrado integrado por diseño</div>
+                        <div class="caracteristica">Multiplexación sin bloqueo de cabeza de línea</div>
+                        <div class="caracteristica">Mejor recuperación frente a pérdida de paquetes</div>
+                    </div>
+                    <p><strong>Aplicaciones:</strong> Navegación web, aplicaciones móviles, servicios en la nube.</p>
+                </div>
+            </div>
+            
+            <div class="seccion" id="comparacion-tecnologias">
+                <h2><i class="fas fa-chart-bar"></i> Comparación de Tecnologías Actuales</h2>
+                <div class="comparacion">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tecnología</th>
+                                <th>Velocidad</th>
+                                <th>Latencia</th>
+                                <th>Seguridad</th>
+                                <th>Escalabilidad</th>
+                                <th>Consumo Energético</th>
+                                <th>Casos de Uso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>5G</strong></td>
+                                <td>Muy Alta (1-20 Gbps)</td>
+                                <td>1-10 ms</td>
+                                <td>Alta (cifrado avanzado, autenticación)</td>
+                                <td>Excelente (hasta 1M dispositivos/km²)</td>
+                                <td>Medio-Alto</td>
+                                <td>IoT masivo, vehículos autónomos, realidad aumentada, telemedicina</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wi-Fi 6 (802.11ax)</strong></td>
+                                <td>Alta (hasta 9.6 Gbps)</td>
+                                <td>10-30 ms</td>
+                                <td>Alta (WPA3, SAE)</td>
+                                <td>Buena (hasta 8 dispositivos simultáneos)</td>
+                                <td>Medio</td>
+                                <td>Redes empresariales, entornos densos, hogares inteligentes, AR/VR</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fibra Óptica</strong></td>
+                                <td>Extrema (hasta 100 Tbps)</td>
+                                <td>Muy baja (depende de distancia)</td>
+                                <td>Media (depende de implementación)</td>
+                                <td>Excelente (alta capacidad)</td>
+                                <td>Bajo (por bit transmitido)</td>
+                                <td>Backbones, centros de datos, conexiones de larga distancia, FTTH</td>
+                            </tr>
+                            <tr>
+                                <td><strong>LoRaWAN</strong></td>
+                                <td>Baja (0.3-50 kbps)</td>
+                                <td>Alta (depende de configuración)</td>
+                                <td>Media (cifrado AES 128)</td>
+                                <td>Excelente (miles de dispositivos)</td>
+                                <td>Muy Bajo (años de batería)</td>
+                                <td>IoT de baja potencia, agricultura inteligente, ciudades inteligentes, monitoreo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bluetooth 5.2</strong></td>
+                                <td>Media (2 Mbps)</td>
+                                <td>3-10 ms</td>
+                                <td>Alta (LE Secure Connections)</td>
+                                <td>Buena (dispositivos mesh)</td>
+                                <td>Muy Bajo</td>
+                                <td>Wearables, audio, dispositivos médicos, control industrial</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Satelital (Starlink)</strong></td>
+                                <td>Alta (50-500 Mbps)</td>
+                                <td>20-40 ms (LEO)</td>
+                                <td>Alta (cifrado punto a punto)</td>
+                                <td>Buena (cobertura global)</td>
+                                <td>Alto</td>
+                                <td>Áreas remotas, aviación, marina, conexiones de emergencia</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="velocidadChart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="latenciaChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="seccion" id="analisis-rendimiento">
+                <h2><i class="fas fa-chart-line"></i> Análisis de Rendimiento</h2>
+                <p>El rendimiento de los protocolos modernos varía significativamente según el contexto de aplicación. HTTP/3 muestra ventajas notables en entornos móviles con conexiones inestables, reduciendo la latencia de carga de páginas web entre un 15-30% comparado con HTTP/2.</p>
+                <p>gRPC demuestra ser ideal para arquitecturas de microservicios que requieren alta eficiencia en comunicaciones internas, mostrando hasta un 60% de mejora en rendimiento comparado con APIs REST tradicionales.</p>
+                <p>En el ámbito de las tecnologías de red, 5G ofrece la combinación óptima de velocidad y latencia para aplicaciones en tiempo real, mientras que LoRaWAN sacrifica velocidad por alcance y eficiencia energética, siendo ideal para aplicaciones específicas de IoT que requieren años de autonomía con batería.</p>
+                <p>La fibra óptica continúa siendo la tecnología de referencia para backbones y conexiones de alta capacidad, con velocidades que superan los 100 Tbps en laboratorio y latencias mínimas determinadas principalmente por la distancia y el índice de refracción del medio.</p>
+            </div>
+            
+            <div class="seccion" id="futuras-tendencias">
+                <h2><i class="fas fa-crystal-ball"></i> Futuras Tendencias</h2>
+                <div class="futuras-tendencias">
+                    <div class="tendencia">
+                        <h4>6G y Más Allá</h4>
+                        <p>Se espera que las comunicaciones 6G, previstas para 2030, integren inteligencia artificial nativa, sensing integrado y capacidades de computación en el borde avanzadas, con velocidades teóricas en el rango de los Tbps.</p>
+                    </div>
+                    <div class="tendencia">
+                        <h4>Computación Cuántica</h4>
+                        <p>La criptografía cuántica y las redes cuánticas prometen comunicaciones inviolables mediante el uso de entrelazamiento cuántico, aunque su implementación práctica a gran escala sigue siendo un desafío.</p>
+                    </div>
+                    <div class="tendencia">
+                        <h4>Redes Definidas por Software</h4>
+                        <p>La virtualización de funciones de red (NFV) y SDN continuarán transformando la arquitectura de redes, permitiendo una gestión más flexible y eficiente de recursos.</p>
+                    </div>
+                    <div class="tendencia">
+                        <h4>Inteligencia Artificial en Redes</h4>
+                        <p>La IA se integrará profundamente en la gestión y optimización de redes, permitiendo auto-configuración, auto-reparación y optimización dinámica de recursos.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="seccion" id="conclusiones">
+                <h2><i class="fas fa-lightbulb"></i> Conclusiones</h2>
+                <div class="conclusion">
+                    <p>La evolución de los protocolos y tecnologías de comunicación refleja la adaptación continua a nuevos paradigmas como IoT, computación en la nube, edge computing y comunicaciones en tiempo real. No existe una solución única que cubra todos los casos de uso; la selección debe basarse en requisitos específicos de velocidad, latencia, seguridad, consumo energético y costo.</p>
+                    <p>Las tendencias futuras apuntan hacia una mayor integración entre protocolos, optimización para entornos móviles, mejoras continuas en seguridad y eficiencia energética, y la incorporación de inteligencia artificial para la gestión autónoma de redes.</p>
+                    <p>Para los profesionales de teleprocesos, es fundamental mantenerse actualizados con estos desarrollos, comprendiendo tanto las capacidades como las limitaciones de cada tecnología para diseñar soluciones óptimas según los requisitos específicos de cada aplicación.</p>
+                </div>
+            </div>
+            
+            <div class="seccion referencias" id="referencias">
+                <h3><i class="fas fa-book"></i> Referencias Bibliográficas</h3>
+                <ul>
+                    <li>Iyengar, J., & Thomson, M. (2021). QUIC: A UDP-Based Multiplexed and Secure Transport. RFC 9000.</li>
+                    <li>Belshe, M., Peon, R., & Thomson, M. (2015). Hypertext Transfer Protocol Version 2 (HTTP/2). RFC 7540.</li>
+                    <li>Banks, A., & Gupta, R. (2019). MQTT Version 5.0. OASIS Standard.</li>
+                    <li>3GPP TS 23.501 (2022). System Architecture for the 5G System.</li>
+                    <li>IEEE 802.11ax-2021. Wireless LAN Medium Access Control and Physical Layer Specifications.</li>
+                    <li>LoRa Alliance Technical Committee (2017). LoRaWAN 1.1 Specification.</li>
+                    <li>GrPC Authors (2022). gRPC Core Concepts, Architecture and lifecycle.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+    
+    <div class="footer">
+        <p>Informe de Teleprocesos - Protocolos Modernos y Comparación de Tecnologías</p>
+        <p>&copy; 2025 - Todos los derechos reservados</p>
+    </div>
+
+    <script>
+        // Gráfico de velocidades
+        const velocidadCtx = document.getElementById('velocidadChart').getContext('2d');
+        const velocidadChart = new Chart(velocidadCtx, {
+            type: 'bar',
+            data: {
+                labels: ['5G', 'Wi-Fi 6', 'Fibra Óptica', 'LoRaWAN', 'Bluetooth 5.2', 'Satelital (Starlink)'],
+                datasets: [{
+                    label: 'Velocidad Máxima (Mbps)',
+                    data: [20000, 9600, 100000000, 0.05, 2, 500],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)',
+                        'rgba(255, 159, 64, 0.7)',
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(201, 203, 207, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(54, 162, 235)',
+                        'rgb(75, 192, 192)',
+                        'rgb(153, 102, 255)',
+                        'rgb(255, 159, 64)',
+                        'rgb(255, 99, 132)',
+                        'rgb(201, 203, 207)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        type: 'logarithmic',
+                        title: {
+                            display: true,
+                            text: 'Velocidad (Mbps) - Escala Logarítmica'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Tecnologías'
+                        }
+                    }
+                },
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Comparación de Velocidades Máximas entre Tecnologías',
+                        font: {
+                            size: 16
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+        // Gráfico de latencias
+        const latenciaCtx = document.getElementById('latenciaChart').getContext('2d');
+        const latenciaChart = new Chart(latenciaCtx, {
+            type: 'bar',
+            data: {
+                labels: ['5G', 'Wi-Fi 6', 'Fibra Óptica', 'LoRaWAN', 'Bluetooth 5.2', 'Satelital (Starlink)'],
+                datasets: [{
+                    label: 'Latencia Típica (ms)',
+                    data: [5, 20, 1, 1000, 5, 30],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(255, 159, 64, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(201, 203, 207, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(255, 99, 132)',
+                        'rgb(255, 159, 64)',
+                        'rgb(75, 192, 192)',
+                        'rgb(153, 102, 255)',
+                        'rgb(54, 162, 235)',
+                        'rgb(201, 203, 207)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        type: 'logarithmic',
+                        title: {
+                            display: true,
+                            text: 'Latencia (ms) - Escala Logarítmica'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Tecnologías'
+                        }
+                    }
+                },
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Comparación de Latencia entre Tecnologías',
+                        font: {
+                            size: 16
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+        // Funcionalidad del índice interactivo
+        document.addEventListener('DOMContentLoaded', function() {
+            const indiceLinks = document.querySelectorAll('.indice a');
+            const sections = document.querySelectorAll('.seccion');
+            const backToTop = document.getElementById('backToTop');
+            
+            // Actualizar índice activo al hacer scroll
+            function updateActiveIndiceLink() {
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    if (scrollY >= sectionTop) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                indiceLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === currentSection) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Mostrar/ocultar botón "volver arriba"
+            function toggleBackToTop() {
+                if (window.scrollY > 500) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+            
+            // Configurar eventos
+            window.addEventListener('scroll', () => {
+                updateActiveIndiceLink();
+                toggleBackToTop();
+            });
+            
+            // Inicializar
+            updateActiveIndiceLink();
+            toggleBackToTop();
+            
+            // Smooth scroll para enlaces del índice
+            indiceLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Smooth scroll para botón "volver arriba"
+            backToTop.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
